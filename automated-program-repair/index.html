@@ -1,0 +1,199 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Automated program repair and the missing 80°C test | BehzadeLp</title><meta name="description" content="Compare three candidate fixes for a temperature alert. See how a single boundary test distinguishes a correct repair from a plausible patch.">
+<link rel="canonical" href="https://behzadelp.github.io/automated-program-repair/"><meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="article"><meta property="og:title" content="Automated program repair and the missing 80°C test | BehzadeLp"><meta property="og:description" content="Compare three candidate fixes for a temperature alert. See how a single boundary test distinguishes a correct repair from a plausible patch."><meta property="og:url" content="https://behzadelp.github.io/automated-program-repair/"><meta property="og:site_name" content="BehzadeLp"><meta property="og:image" content="https://behzadelp.github.io/assets/behzad-mostafavi.webp"><meta property="og:image:alt" content="Dr. Mohammad Hassan (Behzad) Mostafavi, founder of BehzadeLp"><meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "Automated program repair and the missing 80°C test", "description": "Compare three candidate fixes for a temperature alert. See how a single boundary test distinguishes a correct repair from a plausible patch.", "mainEntityOfPage": "https://behzadelp.github.io/automated-program-repair/", "url": "https://behzadelp.github.io/automated-program-repair/", "inLanguage": "en", "author": {"@type": "Person", "name": "Mohammad Hassan Mostafavi", "url": "https://behzadelp.github.io/", "@id": "https://behzadelp.github.io/#person"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Behzad Mostafavi", "item": "https://behzadelp.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Automated program repair and the missing 80°C test", "item": "https://behzadelp.github.io/automated-program-repair/"}]}]}</script><style>/*Copyright 2019 The Manrope Project Authors (https://github.com/googlefonts/manrope)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+*/@font-face{font-family:M;font-style:normal;font-weight:200 800;src:url(../assets/type-0.woff2) format("woff2")}@font-face{font-family:M;font-style:normal;font-weight:200 800;src:url(../assets/type-1.woff2) format("woff2")}/*Copyright 2022 The Instrument Serif Project Authors (https://github.com/Instrument/instrument-serif) InstrumentSerif-Italic.ttf: Copyright 2022 The Instrument Serif Project Authors (https://github.com/Instrument/instrument-serif)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+*/@font-face{font-family:S;font-style:italic;font-weight:400;src:url(../assets/type-2.woff2) format("woff2")}@font-face{font-family:S;font-style:italic;font-weight:400;src:url(../assets/type-3.woff2) format("woff2")}@font-face{font-family:S;font-style:normal;font-weight:400;src:url(../assets/type-4.woff2) format("woff2")}@font-face{font-family:S;font-style:normal;font-weight:400;src:url(../assets/type-5.woff2) format("woff2")}*{box-sizing:border-box}
+*{box-sizing:border-box}body{margin:0 auto;max-width:900px;padding:0 6vw 72px;background:radial-gradient(ellipse at 80% 0,#112e55,transparent 530px),#061020;color:#eef7ff;font:17px/1.72 M,Arial,sans-serif}nav,footer{padding:26px 0;border-bottom:1px solid #38506a;display:flex;align-items:center;gap:18px;flex-wrap:wrap;font-size:14px}nav a:first-child{margin-right:auto;color:white;font-weight:800;font-size:21px}a{color:#99d7ff;text-underline-offset:5px}h1,h2{font-weight:600;line-height:1.12;letter-spacing:-.04em}h1{font:italic 400 clamp(42px,6.5vw,74px)/1.04 S,Georgia;letter-spacing:-.025em;margin:.35em 0}h2{margin-top:1.6em;font-size:clamp(24px,3vw,32px)}small,caption{color:#ffda92;font:13px/1.6 monospace}small{display:block;letter-spacing:.1em;margin-top:55px}p{color:#cadbf1}article>p:first-child{font-size:1.17em;color:#f5f8ff}code{color:#94efff}table{width:100%;font-size:clamp(12px,2.3vw,16px);border-collapse:collapse}td,th{text-align:left;padding:10px 3px;border-bottom:1px solid #38506a}figure{margin:35px 0}figure img{width:100%;height:auto}figcaption{font-size:14px;color:#b0c6e4}a.go{display:inline-block;margin:20px 0;border-radius:26px;padding:10px 21px;background:#165ac1;color:white;text-decoration:none;font-weight:700}footer{margin-top:44px;border-top:1px solid #38506a;display:grid}footer a{display:block}</style></head><body><nav aria-label="Breadcrumb"><a href="../">BehzadeLp</a><a href="../#reading">Research notes</a><a href="../#contact">Contact</a></nav><main><small>RESEARCH NOTES &nbsp; / &nbsp; REPAIR</small><h1>Automated program repair and the missing 80°C test</h1><p>By <a href="../">Dr. Mohammad Hassan (Behzad) Mostafavi</a></p><article>
+<p>A temperature alert should switch on at 80°C and stay on above that threshold. A program using <code>temperature &gt; 80</code> looks plausible. It passes tests at 79°C and 81°C. Exactly at 80°C it stays silent.</p>
+<h2>Which test exposes the fault?</h2>
+<p>The requirement includes the threshold itself. Testing the values immediately below and above it leaves the only failing input in this example untested. Add 80°C before changing the code.</p>
+<table><caption>Expected output and candidate conditions</caption><thead><tr><th>Input</th><th>Expected</th><th>&gt; 80</th><th>≥ 80</th><th>= 80</th></tr></thead><tbody><tr><th>79°C</th><td>Off</td><td>Off</td><td>Off</td><td>Off</td></tr><tr><th>80°C</th><td>On</td><td>Off</td><td>On</td><td>On</td></tr><tr><th>81°C</th><td>On</td><td>On</td><td>On</td><td>Off</td></tr></tbody></table>
+<h2>Why the first passing patch can be wrong</h2>
+<p>Replacing the comparison with equality fixes the failing case at 80°C. It also turns the alert off at 81°C. Keeping the previous tests catches that regression. Of these three candidates, only <code>temperature &gt;= 80</code> satisfies the stated rule across all three inputs.</p>
+<h2>From a manual fix to automated repair</h2>
+<p>A repair tool could locate the comparison, generate alternative operators and run each candidate against the tests. The interactive lab lets you perform that selection yourself. Passing a small test suite leaves a larger research question open. How can a tool check whether a patch still behaves correctly on inputs the tests never exercised?</p></article><a class="go" href="../#repair">Test the comparison operators →</a></main><footer><a href="../engineering-inventions/">Engineering inventions by Behzad Mostafavi ↗</a><a href="../wireless-sensor-networks/">Wireless sensor networks and receiver placement ↗</a><a href="../">Back to the profile</a></footer></body></html>
